@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+/data/
+/dataset/
+/runs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npz
+splits.json
