@@ -12,7 +12,7 @@ python -m pip install -r requirements.txt
 
 ## GastroNet-5M study inference
 
-The original study model uses a fine-tuned GastroNet-5M ViT-B/14 encoder and an ABMIL head. Supply a full model state dictionary containing both components.
+The original study model uses a fine-tuned GastroNet-5M ViT-B/14 encoder and an ABMIL head. Inference requires a full model state dictionary containing both components. Licensing restrictions prevent distribution of the fine-tuned weights.
 
 ```sh
 python infer_gastronet.py /path/to/case --checkpoint YOUR_CHECKPOINT.pth
@@ -51,3 +51,13 @@ python train_gutcore.py /path/to/dataset --output runs/gutcore
 Use a fresh output directory for each run. The encoder is downloaded automatically at revision `v0.1.0`. You can also pass `--encoder-weights` with a downloaded `GutCore-ViT-L.pth` file.
 
 Validation cross-entropy drives early stopping and selection of `best_head.pt`. The script reloads that checkpoint and evaluates the test set once. `splits.json` records split membership. `predictions.npz` contains `case_ids`, `y_true`, `y_prob`, and `class_names`. Labels and probability columns use the order `M`, `SM`.
+
+## GutCore inference
+
+To classify a new case, use the frozen GutCore encoder and the trained ABMIL head from `best_head.pt`. If training used `--encoder-weights`, pass the same weights for inference.
+
+```sh
+python infer_gutcore.py /path/to/case --checkpoint runs/gutcore/best_head.pt
+```
+
+The command reads the images directly inside the case folder and writes a JSON prediction with probabilities for `M` and `SM`.
